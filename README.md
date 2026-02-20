@@ -208,4 +208,4 @@ MIT License - use it, modify it, build something cool with it.
 
 ---
 
-*Made with ❤️ and way too much caffeine for beauty lovers everywhere.*
+*Made with  [Kilo Code](https://kilo.ai/) and way too much caffeine for beauty lovers everywhere.*
