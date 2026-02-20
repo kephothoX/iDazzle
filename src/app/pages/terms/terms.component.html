@@ -1,0 +1,92 @@
+<section class="terms-page">
+    <div class="container">
+        <!-- Header -->
+        <div class="page-header fade-in">
+            <div class="header-icon">
+                <span class="material-icons">description</span>
+            </div>
+            <h1>Terms of Service</h1>
+            <p class="last-updated">Last updated: {{ lastUpdated }}</p>
+        </div>
+
+        <!-- Introduction -->
+        <div class="intro-section fade-in">
+            <p>
+                Welcome to IDazzle! These Terms of Service govern your use of our AI-powered beauty analysis platform.
+                By using our Service, you agree to these terms. Please read them carefully.
+            </p>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="toc-section fade-in">
+            <h2>Table of Contents</h2>
+            <div class="toc-grid">
+                @for (section of sections; track section.id) {
+                <a [href]="'#' + section.id" class="toc-item">
+                    <span class="material-icons">{{ section.icon }}</span>
+                    <span>{{ section.title }}</span>
+                </a>
+                }
+            </div>
+        </div>
+
+        <!-- Content Sections -->
+        <div class="content-sections">
+            @for (section of sections; track section.id) {
+            <div [id]="section.id" class="content-section fade-in">
+                <div class="section-header">
+                    <span class="material-icons">{{ section.icon }}</span>
+                    <h2>{{ section.title }}</h2>
+                </div>
+                <div class="section-content" [innerHTML]="section.content"></div>
+            </div>
+            }
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-section fade-in">
+            <div class="section-header">
+                <span class="material-icons">contact_mail</span>
+                <h2>Contact Us</h2>
+            </div>
+            <div class="contact-content">
+                <p>
+                    If you have any questions about these Terms of Service, please contact us:
+                </p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="material-icons">email</span>
+                        <span>legal@idazzle.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="material-icons">location_on</span>
+                        <span>IDazzle Inc., 123 Beauty Lane, San Francisco, CA 94102</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agreement Section -->
+        <div class="agreement-section fade-in">
+            <div class="agreement-card">
+                <span class="material-icons">verified_user</span>
+                <h3>Agreement Acknowledgment</h3>
+                <p>
+                    By using IDazzle, you acknowledge that you have read, understood, and agree to be bound by these
+                    Terms of Service.
+                </p>
+            </div>
+        </div>
+
+        <!-- Download Section -->
+        <div class="download-section fade-in">
+            <p>
+                You can download a copy of these Terms of Service in PDF format for your records.
+            </p>
+            <button class="btn btn-outline">
+                <span class="material-icons">download</span>
+                Download Terms of Service (PDF)
+            </button>
+        </div>
+    </div>
+</section>

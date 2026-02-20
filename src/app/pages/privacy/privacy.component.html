@@ -1,0 +1,93 @@
+<section class="privacy-page">
+    <div class="container">
+        <!-- Header -->
+        <div class="page-header fade-in">
+            <div class="header-icon">
+                <span class="material-icons">privacy_tip</span>
+            </div>
+            <h1>Privacy Policy</h1>
+            <p class="last-updated">Last updated: {{ lastUpdated }}</p>
+        </div>
+
+        <!-- Introduction -->
+        <div class="intro-section fade-in">
+            <p>
+                At IDazzle, we take your privacy seriously. This Privacy Policy explains how we collect, use,
+                disclose, and safeguard your information when you use our AI-powered beauty analysis platform.
+                Please read this policy carefully to understand our practices regarding your personal data.
+            </p>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="toc-section fade-in">
+            <h2>Table of Contents</h2>
+            <div class="toc-grid">
+                @for (section of sections; track section.id) {
+                <a [href]="'#' + section.id" class="toc-item">
+                    <span class="material-icons">{{ section.icon }}</span>
+                    <span>{{ section.title }}</span>
+                </a>
+                }
+            </div>
+        </div>
+
+        <!-- Content Sections -->
+        <div class="content-sections">
+            @for (section of sections; track section.id) {
+            <div [id]="section.id" class="content-section fade-in">
+                <div class="section-header">
+                    <span class="material-icons">{{ section.icon }}</span>
+                    <h2>{{ section.title }}</h2>
+                </div>
+                <div class="section-content">
+                    @for (item of section.content; track item.subtitle) {
+                    <div class="content-item">
+                        <h3>{{ item.subtitle }}</h3>
+                        <p>{{ item.text }}</p>
+                    </div>
+                    }
+                </div>
+            </div>
+            }
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-section fade-in">
+            <div class="section-header">
+                <span class="material-icons">contact_mail</span>
+                <h2>Contact Us</h2>
+            </div>
+            <div class="contact-content">
+                <p>
+                    If you have any questions about this Privacy Policy or our data practices,
+                    please don't hesitate to contact us:
+                </p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="material-icons">email</span>
+                        <span>privacy@idazzle.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="material-icons">location_on</span>
+                        <span>IDazzle Inc., 123 Beauty Lane, San Francisco, CA 94102</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="material-icons">support_agent</span>
+                        <span>Data Protection Officer: dpo@idazzle.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Download Section -->
+        <div class="download-section fade-in">
+            <p>
+                You can download a copy of this Privacy Policy in PDF format for your records.
+            </p>
+            <button class="btn btn-outline">
+                <span class="material-icons">download</span>
+                Download Privacy Policy (PDF)
+            </button>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,90 @@
+<section class="skincare-page">
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header fade-in">
+            <h1>
+                <span class="material-icons">spa</span>
+                Your Skin Improvement Plan
+            </h1>
+            <p>Personalized skincare routines, natural remedies, and lifestyle tips for your best skin</p>
+        </div>
+
+        @if (skinPlan()) {
+        <!-- Tabs Navigation -->
+        <div class="tabs-nav fade-in">
+            @for (tab of tabs; track tab.id) {
+            <button class="tab-btn" [class.active]="activeTab() === tab.id" (click)="activeTab.set(tab.id)">
+                <span class="material-icons">{{ tab.icon }}</span>
+                <span class="tab-label">{{ tab.label }}</span>
+            </button>
+            }
+        </div>
+
+        <!-- Daily Routine Tab -->
+        @if (activeTab() === 'routine') {
+        <div class="tab-content fade-in">
+            <div class="routine-section">
+                <!-- Morning Routine -->
+                <div class="routine-card card">
+                    <div class="routine-header morning">
+                        <span class="material-icons">wb_sunny</span>
+                        <h2>Morning Routine</h2>
+                        <span class="duration">~10 minutes</span>
+                    </div>
+                    <div class="steps-list">
+                        @for (step of skinPlan()!.dailyRoutine.morning; track step.order) {
+                        <div class="step-item">
+                            <div class="step-number">{{ step.order }}</div>
+                            <div class="step-content">
+                                <div class="step-header">
+                                    <span class="step-category">{{ step.category }}</span>
+                                    <span class="step-duration">{{ step.duration }}</span>
+                                </div>
+                                <h4>{{ step.action }}</h4>
+                                <p class="step-purpose">{{ step.purpose }}</p>
+                            </div>
+                        </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Evening Routine -->
+                <div class="routine-card card">
+                    <div class="routine-header evening">
+                        <span class="material-icons">dark_mode</span>
+                        <h2>Evening Routine</h2>
+                        <span class="duration">~15 minutes</span>
+                    </div>
+                    <div class="steps-list">
+                        @for (step of skinPlan()!.dailyRoutine.evening; track step.order) {
+                        <div class="step-item">
+                            <div class="step-number">{{ step.order }}</div>
+                            <div class="step-content">
+                                <div class="step-header">
+                                    <span class="step-category">{{ step.category }}</span>
+                                    <span class="step-duration">{{ step.duration }}</span>
+                                </div>
+                                <h4>{{ step.action }}</h4>
+                                <p class="step-purpose">{{ step.purpose }}</p>
+                            </div>
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+        } @else {
+        <!-- No Data State -->
+        <div class="no-data-state text-center fade-in">
+            <span class="material-icons">face_retouching_natural</span>
+            <h2>No Skincare Plan Available</h2>
+            <p>Complete a face analysis to get your personalized skincare plan</p>
+            <a routerLink="/analyze" class="btn btn-primary">
+                <span class="material-icons">camera_alt</span>
+                Start Analysis
+            </a>
+        </div>
+        }
+    </div>
+</section>

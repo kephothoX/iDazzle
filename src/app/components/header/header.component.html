@@ -1,0 +1,44 @@
+<header class="header" [class.scrolled]="isScrolled()">
+    <nav class="nav container">
+        <a routerLink="/" class="logo">
+            <span class="logo-icon">💎</span>
+            <span class="logo-text">IDazzle</span>
+        </a>
+
+        <button class="mobile-toggle" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen()">
+            <span class="material-icons">{{
+                isMenuOpen() ? "close" : "menu"
+                }}</span>
+        </button>
+
+        <ul class="nav-links" [class.open]="isMenuOpen()">
+            <li>
+                <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+            </li>
+            <li>
+                <a routerLink="/analyze" routerLinkActive="active">Analyze</a>
+            </li>
+            <li>
+                <a routerLink="/skincare" routerLinkActive="active">Skincare</a>
+            </li>
+            <li>
+                <a routerLink="/fashion" routerLinkActive="active">Fashion</a>
+            </li>
+            <li>
+                <a routerLink="/products" routerLinkActive="active">Products</a>
+            </li>
+            <li>
+                <a routerLink="/artists" routerLinkActive="active">Artists</a>
+            </li>
+            <li>
+                <a routerLink="/analytics" routerLinkActive="active">
+                    <span class="material-icons">analytics</span>
+                    Analytics
+                </a>
+            </li>
+            <li>
+                <a routerLink="/analyze" class="btn btn-primary nav-cta">Start Analysis</a>
+            </li>
+        </ul>
+    </nav>
+</header>

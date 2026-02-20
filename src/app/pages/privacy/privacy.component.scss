@@ -1,0 +1,248 @@
+.privacy-page {
+    min-height: calc(100vh - 80px);
+    padding: 60px 0;
+}
+
+// Page Header
+.page-header {
+    text-align: center;
+    margin-bottom: 48px;
+
+    .header-icon {
+        width: 72px;
+        height: 72px;
+        margin: 0 auto 20px;
+        background: linear-gradient(135deg, #e91e63, #9c27b0);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 32px rgba(233, 30, 99, 0.3);
+
+        .material-icons {
+            font-size: 36px;
+            color: white;
+        }
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 12px;
+        background: linear-gradient(135deg, #fff, rgba(255, 255, 255, 0.8));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .last-updated {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.95rem;
+    }
+}
+
+// Introduction
+.intro-section {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 48px;
+
+    p {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 1.1rem;
+        line-height: 1.8;
+        margin: 0;
+    }
+}
+
+// Table of Contents
+.toc-section {
+    margin-bottom: 48px;
+
+    h2 {
+        color: #fff;
+        font-size: 1.5rem;
+        margin-bottom: 24px;
+    }
+}
+
+.toc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.toc-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 16px 20px;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: all 0.3s ease;
+
+    .material-icons {
+        color: var(--primary-color);
+        font-size: 22px;
+    }
+
+    &:hover {
+        background: rgba(233, 30, 99, 0.1);
+        border-color: rgba(233, 30, 99, 0.3);
+        transform: translateX(4px);
+    }
+}
+
+// Content Sections
+.content-sections {
+    margin-bottom: 48px;
+}
+
+.content-section {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 24px;
+    padding: 32px;
+    margin-bottom: 24px;
+    scroll-margin-top: 100px;
+
+    &:hover {
+        border-color: rgba(233, 30, 99, 0.2);
+    }
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    .material-icons {
+        font-size: 28px;
+        color: var(--primary-color);
+    }
+
+    h2 {
+        color: #fff;
+        font-size: 1.5rem;
+        margin: 0;
+    }
+}
+
+.section-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.content-item {
+    h3 {
+        color: rgba(255, 255, 255, 0.95);
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    p {
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin: 0;
+    }
+}
+
+// Contact Section
+.contact-section {
+    background: linear-gradient(135deg, rgba(233, 30, 99, 0.1), rgba(156, 39, 176, 0.1));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 32px;
+    margin-bottom: 48px;
+}
+
+.contact-content {
+    p {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 1rem;
+        margin-bottom: 24px;
+    }
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+
+    .material-icons {
+        color: var(--primary-color);
+        font-size: 20px;
+    }
+}
+
+// Download Section
+.download-section {
+    text-align: center;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+
+    p {
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 20px;
+    }
+
+    .btn {
+        padding: 14px 32px;
+    }
+}
+
+// Responsive
+@media (max-width: 768px) {
+    .privacy-page {
+        padding: 40px 0;
+    }
+
+    .page-header {
+        h1 {
+            font-size: 2rem;
+        }
+
+        .header-icon {
+            width: 60px;
+            height: 60px;
+
+            .material-icons {
+                font-size: 30px;
+            }
+        }
+    }
+
+    .intro-section,
+    .content-section,
+    .contact-section {
+        padding: 24px;
+    }
+
+    .section-header h2 {
+        font-size: 1.25rem;
+    }
+}

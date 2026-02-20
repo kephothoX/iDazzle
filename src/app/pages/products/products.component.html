@@ -1,0 +1,213 @@
+<section class="products-page">
+    <div class="container">
+        <!-- Header -->
+        <div class="page-header text-center fade-in">
+            <h1>Beauty Products</h1>
+            <p>Discover curated beauty products recommended by our AI analysis</p>
+        </div>
+
+        <div class="content-layout">
+            <!-- Filters Sidebar -->
+            <aside class="filters-sidebar card fade-in">
+                <h3>Filters</h3>
+
+                <div class="filter-group">
+                    <label>Category</label>
+                    <select [(ngModel)]="selectedCategory" (ngModelChange)="filterProducts()"
+                        title="Filter products by category">
+                        <option value="">All Categories</option>
+                        @for (cat of categories; track cat) {
+                        <option [value]="cat">{{ cat }}</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Skin Type</label>
+                    <select [(ngModel)]="selectedSkinType" (ngModelChange)="filterProducts()"
+                        title="Filter products by skin type">
+                        <option value="">All Skin Types</option>
+                        @for (type of skinTypes; track type) {
+                        <option [value]="type">{{ type }}</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Undertone</label>
+                    <select [(ngModel)]="selectedUndertone" (ngModelChange)="filterProducts()"
+                        title="Filter products by undertone">
+                        <option value="">All Undertones</option>
+                        @for (tone of undertones; track tone) {
+                        <option [value]="tone">{{ tone }}</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="price-range">Price Range</label>
+                    <div class="price-range">
+                        <input id="price-range" type="range" min="0" max="200" [(ngModel)]="maxPrice"
+                            (ngModelChange)="filterProducts()" title="Filter products by price range" />
+                        <span>Up to ${{ maxPrice }}</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-outline btn-full" (click)="resetFilters()">
+                    <span class="material-icons">refresh</span>
+                    Reset Filters
+                </button>
+            </aside>
+
+            <!-- Products Grid -->
+            <div class="products-section">
+                <div class="products-header">
+                    <span class="results-count">{{ filteredProducts().length }} products found</span>
+                    <div class="sort-dropdown">
+                        <label>Sort by:</label>
+                        <select [(ngModel)]="sortBy" (ngModelChange)="sortProducts()"
+                            title="Sort products by popularity, price, or rating">
+                            <option value="popular">Most Popular</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Highest Rated</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="products-grid">
+                    @for (product of filteredProducts(); track product.id) {
+                    <div class="product-card card fade-in">
+                        <div class="product-image">
+                            <div class="image-placeholder">
+                                <span class="material-icons">{{ getCategoryIcon(product.category) }}</span>
+                            </div>
+                            <div class="product-overlay">
+                                <button class="btn btn-primary btn-sm" (click)="viewProductDetails(product)">View
+                                    Details</button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-brand">{{ product.brand }}</span>
+                            <h4 class="product-name">{{ product.name }}</h4>
+                            <div class="product-rating">
+                                @for (star of [1,2,3,4,5]; track star) {
+                                <span class="material-icons star" [class.filled]="star <= product.rating">
+                                    {{ star <= product.rating ? 'star' : 'star_border' }} </span>
+                                        }
+                                        <span class="review-count">({{ product.reviews }})</span>
+                            </div>
+                            <div class="product-tags">
+                                @for (type of product.skinTypes.slice(0, 2); track type) {
+                                <span class="tag">{{ type }}</span>
+                                }
+                            </div>
+                            <div class="product-footer">
+                                <span class="product-price">${{ product.price.toFixed(2) }}</span>
+                                <button class="btn btn-outline btn-sm" (click)="addToShoppingBag(product)">
+                                    <span class="material-icons">shopping_bag</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    }
+                </div>
+
+                @if (filteredProducts().length === 0) {
+                <div class="no-results text-center">
+                    <span class="material-icons">search_off</span>
+                    <h3>No products found</h3>
+                    <p>Try adjusting your filters to see more results</p>
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-banner fade-in">
+            <div class="cta-content">
+                <h3>Get Personalized Recommendations</h3>
+                <p>Take our AI face analysis to get products perfectly matched to your features</p>
+            </div>
+            <a routerLink="/analyze" class="btn btn-primary">
+                <span class="material-icons">face_retouching_natural</span>
+                Start Analysis
+            </a>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    @if (showProductModal && selectedProduct()) {
+    <div class="modal-overlay" (click)="closeProductModal()">
+        <div class="modal-content product-modal" (click)="$event.stopPropagation()">
+            <button class="modal-close" (click)="closeProductModal()">
+                <span class="material-icons">close</span>
+            </button>
+
+            <div class="product-detail">
+                <div class="product-gallery">
+                    <div class="main-image">
+                        <span class="material-icons">{{ getCategoryIcon(selectedProduct()!.category) }}</span>
+                    </div>
+                </div>
+
+                <div class="product-info">
+                    <span class="brand">{{ selectedProduct()!.brand }}</span>
+                    <h2>{{ selectedProduct()!.name }}</h2>
+
+                    <div class="price-section">
+                        <span class="current-price">${{ selectedProduct()!.price.toFixed(2) }}</span>
+                    </div>
+
+                    <div class="rating-section">
+                        <div class="stars">
+                            @for (i of [1,2,3,4,5]; track i) {
+                            <span class="material-icons" [class.filled]="i <= selectedProduct()!.rating">
+                                {{ i <= selectedProduct()!.rating ? 'star' : 'star_border' }} </span>
+                                    }
+                        </div>
+                        <span class="review-count">{{ selectedProduct()!.reviews }} reviews</span>
+                    </div>
+
+                    <p class="description">{{ selectedProduct()!.description }}</p>
+
+                    <div class="tags-section">
+                        <h4>Suitable for:</h4>
+                        <div class="tags">
+                            @for (type of selectedProduct()!.skinTypes; track type) {
+                            <span class="tag">{{ type }}</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="tags-section">
+                        <h4>Best for undertones:</h4>
+                        <div class="tags">
+                            @for (tone of selectedProduct()!.undertones; track tone) {
+                            <span class="tag">{{ tone }}</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" (click)="openTryOn(selectedProduct()!)">
+                            <span class="material-icons">view_in_ar</span>
+                            Virtual Try-On
+                        </button>
+                        <button class="btn btn-secondary" (click)="addToShoppingBag(selectedProduct()!)">
+                            <span class="material-icons">shopping_bag</span>
+                            Add to Bag
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+
+    <!-- Try-On Modal -->
+    @if (showTryOnModal && tryOnConfig) {
+    <app-try-on-modal [config]="tryOnConfig" (closeModal)="closeTryOnModal()"
+        (tryOnComplete)="onTryOnComplete($event)" />
+    }
+</section>

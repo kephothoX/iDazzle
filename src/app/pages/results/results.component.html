@@ -1,0 +1,102 @@
+<section class="results-page">
+    <div class="container">
+        @if (analysisData()) {
+        <!-- Results Header -->
+        <div class="results-header fade-in">
+            <div class="profile-section">
+                @if (capturedImage()) {
+                <div class="profile-image">
+                    <img [src]="'data:image/jpeg;base64,' + capturedImage()" alt="Your photo" />
+                </div>
+                }
+                <div class="profile-info">
+                    <h1>Your Beauty Analysis</h1>
+                    <p>Personalized recommendations based on your unique features</p>
+                    <div class="beauty-score">
+                        <span class="score-label">Beauty Score</span>
+                        <div class="score-circle">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" stroke="rgba(255,255,255,0.2)" stroke-width="8"
+                                    fill="none" />
+                                <circle cx="50" cy="50" r="45" [attr.stroke-dasharray]="circumference"
+                                    [attr.stroke-dashoffset]="scoreOffset()" stroke="var(--primary-color)"
+                                    stroke-width="8" fill="none" stroke-linecap="round" transform="rotate(-90 50 50)" />
+                            </svg>
+                            <span class="score-value">{{ analysisData()!.beautyScore }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analysis Overview -->
+        <div class="analysis-overview fade-in">
+            <div class="overview-grid">
+                <!-- Face Shape -->
+                <div class="overview-card card">
+                    <div class="card-header">
+                        <span class="material-icons">face</span>
+                        <h3>Face Shape</h3>
+                    </div>
+                    <div class="card-content">
+                        <span class="highlight-value">{{ analysisData()!.faceShape.type | titlecase }}</span>
+                        <div class="confidence-bar">
+                            <span>Confidence</span>
+                            <div class="bar">
+                                <div class="fill" [style.width.%]="analysisData()!.faceShape.confidence * 100"></div>
+                            </div>
+                            <span>{{ (analysisData()!.faceShape.confidence * 100).toFixed(0) }}%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skin Type -->
+                <div class="overview-card card">
+                    <div class="card-header">
+                        <span class="material-icons">spa</span>
+                        <h3>Skin Analysis</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="skin-detail">
+                            <span class="label">Type</span>
+                            <span class="value">{{ analysisData()!.skinAnalysis.skinType | titlecase }}</span>
+                        </div>
+                        <div class="skin-detail">
+                            <span class="label">Tone</span>
+                            <span class="value">{{ analysisData()!.skinAnalysis.tone | titlecase }}</span>
+                        </div>
+                        <div class="skin-detail">
+                            <span class="label">Undertone</span>
+                            <span class="value undertone" [class]="analysisData()!.skinAnalysis.undertone">
+                                {{ analysisData()!.skinAnalysis.undertone | titlecase }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions-section">
+            <button class="btn btn-outline" (click)="newAnalysis()">
+                <span class="material-icons">refresh</span>
+                New Analysis
+            </button>
+            <button class="btn btn-primary" (click)="findArtists()">
+                <span class="material-icons">brush</span>
+                Find Makeup Artists
+            </button>
+        </div>
+        } @else {
+        <!-- No Data State -->
+        <div class="no-data-state text-center">
+            <span class="material-icons">photo_camera</span>
+            <h2>No Analysis Data</h2>
+            <p>Start a new face analysis to see your personalized recommendations</p>
+            <button class="btn btn-primary" (click)="newAnalysis()">
+                Start Analysis
+            </button>
+        </div>
+        }
+    </div>
+</section>

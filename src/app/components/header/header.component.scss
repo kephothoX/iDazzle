@@ -1,0 +1,122 @@
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+
+    &.scrolled {
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: var(--shadow-soft);
+
+        .logo-text,
+        .nav-links a {
+            color: var(--text-primary);
+        }
+    }
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "Playfair Display", serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.logo-icon {
+    font-size: 2rem;
+}
+
+.logo-text {
+    color: var(--text-light);
+    transition: var(--transition-smooth);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+
+    a {
+        color: var(--text-light);
+        font-weight: 500;
+        transition: var(--transition-smooth);
+        position: relative;
+
+        &::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition-smooth);
+        }
+
+        &:hover::after,
+        &.active::after {
+            width: 100%;
+        }
+    }
+
+    .nav-cta {
+        padding: 10px 24px;
+
+        &::after {
+            display: none;
+        }
+    }
+}
+
+.mobile-toggle {
+    display: none;
+    background: transparent;
+    color: var(--text-light);
+
+    .material-icons {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        flex-direction: column;
+        background: var(--background-gradient);
+        padding: 40px 20px;
+        gap: 24px;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+
+        &.open {
+            transform: translateX(0);
+        }
+
+        a {
+            font-size: 1.25rem;
+        }
+    }
+}

@@ -1,0 +1,427 @@
+<section class="fashion-page">
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header fade-in">
+            <h1>
+                <span class="material-icons">checkroom</span>
+                Fashion & Style
+            </h1>
+            <p>Discover styles and colors that complement your unique beauty profile</p>
+        </div>
+
+        <!-- User's Color Profile -->
+        @if (userUndertone()) {
+        <div class="color-profile-card card fade-in">
+            <div class="profile-header">
+                <h3>Your Color Profile</h3>
+                <span class="undertone-badge" [class]="userUndertone()">
+                    {{ userUndertone() | titlecase }} Undertone
+                </span>
+            </div>
+            <div class="color-recommendations">
+                <div class="color-section">
+                    <h4>Colors That Enhance You</h4>
+                    <div class="color-palette best">
+                        @for (color of getBestColors(); track color) {
+                        <div class="color-swatch" [style.background-color]="color.hex" [title]="color.name">
+                            <span class="color-name">{{ color.name }}</span>
+                        </div>
+                        }
+                    </div>
+                </div>
+                <div class="color-section">
+                    <h4>Colors to Avoid</h4>
+                    <div class="color-palette avoid">
+                        @for (color of getAvoidColors(); track color) {
+                        <div class="color-swatch" [style.background-color]="color.hex" [title]="color.name">
+                            <span class="color-name">{{ color.name }}</span>
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+
+        <!-- Category Filters -->
+        <div class="category-filters fade-in">
+            @for (cat of categories; track cat.id) {
+            <button class="category-btn" [class.active]="selectedCategory() === cat.id"
+                (click)="selectCategory(cat.id)">
+                <span class="material-icons">{{ cat.icon }}</span>
+                <span class="cat-label">{{ cat.label }}</span>
+            </button>
+            }
+        </div>
+
+        <!-- Fashion Recommendations -->
+        <div class="fashion-grid">
+            @for (rec of filteredRecommendations(); track rec.id) {
+            <div class="fashion-card card fade-in">
+                <div class="fashion-image">
+                    <img [src]="getFashionImage(rec)" [alt]="rec.name" [title]="rec.name" loading="lazy"
+                        alt="iDazzle" />
+                    <div class="image-overlay">
+                        <div class="style-badge">{{ rec.style }}</div>
+                        @if (rec.virtualTryOnAvailable) {
+                        <button class="try-on-btn" (click)="openVirtualTryOn(rec)">
+                            <span class="material-icons">view_in_ar</span>
+                            Try On
+                        </button>
+                        }
+                    </div>
+                </div>
+
+                <h3>{{ rec.name }}</h3>
+
+                <div class="occasions">
+                    @for (occasion of rec.occasion; track occasion) {
+                    <span class="occasion-tag">{{ occasion }}</span>
+                    }
+                </div>
+
+                <div class="color-options">
+                    <h4>Recommended Colors</h4>
+                    <div class="colors-row">
+                        @for (color of rec.colors; track color.hexCode) {
+                        <div class="color-option" [title]="color.color">
+                            <div class="color-dot" [style.background-color]="color.hexCode"></div>
+                            <span class="suitability" [class]="color.suitability">
+                                {{ color.suitability }}
+                            </span>
+                        </div>
+                        }
+                    </div>
+                </div>
+
+                <p class="match-reason">
+                    <span class="material-icons">auto_awesome</span>
+                    {{ rec.matchReason }}
+                </p>
+
+                <div class="similar-products">
+                    <h4>Shop Similar Styles</h4>
+                    <div class="products-slider">
+                        @for (product of rec.similarProducts; track product.id) {
+                        <div class="product-item" (click)="viewProduct(product)">
+                            <div class="product-image">
+                                <img [src]="getProductImage(product, rec.category)" [alt]="product.name"
+                                    [title]="product.name" loading="lazy" alt="iDazzle" />
+                                @if (product.virtualTryOnAvailable) {
+                                <div class="try-on-badge">
+                                    <span class="material-icons">view_in_ar</span>
+                                </div>
+                                }
+                            </div>
+                            <div class="product-details">
+                                <span class="brand">{{ product.brand }}</span>
+                                <span class="name">{{ product.name }}</span>
+                                <div class="price-row">
+                                    <span class="price">\${{ product.price.toFixed(2) }}</span>
+                                    @if (product.originalPrice && product.discount) {
+                                    <span class="original-price">\${{ product.originalPrice.toFixed(2) }}</span>
+                                    <span class="discount">-{{ product.discount }}%</span>
+                                    }
+                                </div>
+                                <div class="rating">
+                                    <span class="material-icons">star</span>
+                                    {{ product.rating }} ({{ product.reviews }})
+                                </div>
+                            </div>
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+
+        @if (filteredRecommendations().length === 0 && !loading()) {
+        <div class="no-results text-center fade-in">
+            <span class="material-icons">style</span>
+            <h3>No Recommendations Yet</h3>
+            <p>Complete a face analysis to get personalized fashion recommendations</p>
+            <a routerLink="/analyze" class="btn btn-primary">
+                <span class="material-icons">face_retouching_natural</span>
+                Start Analysis
+            </a>
+        </div>
+        }
+
+        <!-- Virtual Try-On Modal -->
+        @if (showTryOnModal()) {
+        <div class="modal-overlay" (click)="closeTryOnModal()">
+            <div class="modal-content try-on-modal-content" (click)="$event.stopPropagation()">
+                <button class="modal-close" (click)="closeTryOnModal()">
+                    <span class="material-icons">close</span>
+                </button>
+
+                <div class="modal-header">
+                    <div class="header-icon">
+                        <span class="material-icons">view_in_ar</span>
+                    </div>
+                    <h2>Virtual Try-On</h2>
+                    @if (currentTryOnItem()) {
+                    <p class="product-info">{{ currentTryOnItem()!.name }}</p>
+                    }
+                </div>
+
+                <!-- Mode Selection -->
+                @if (tryOnMode() === 'select' && !tryOnImage()) {
+                <div class="try-on-selection">
+                    <div class="mode-card" (click)="startTryOnCamera()" tabindex="0" role="button">
+                        <div class="mode-icon camera-icon">
+                            <span class="material-icons">photo_camera</span>
+                        </div>
+                        <h3>Use Camera</h3>
+                        <p>Take a live selfie with your device camera</p>
+                        <div class="mode-badge">
+                            <span class="material-icons">recommend</span>
+                            Recommended
+                        </div>
+                    </div>
+
+                    <div class="mode-card" (click)="triggerTryOnUpload()" tabindex="0" role="button">
+                        <div class="mode-icon upload-icon">
+                            <span class="material-icons">upload_file</span>
+                        </div>
+                        <h3>Upload Photo</h3>
+                        <p>Choose an existing photo from your device</p>
+                        <input type="file" #tryOnInput accept="image/*" (change)="onTryOnImageSelected($event)"
+                            style="display: none" />
+                    </div>
+                </div>
+                }
+
+                <!-- Camera View -->
+                @if (tryOnMode() === 'camera' && !tryOnImage()) {
+                <div class="camera-container">
+                    <div class="camera-wrapper">
+                        <video #videoElement autoplay playsinline class="camera-feed"></video>
+                        <div class="camera-overlay">
+                            <div class="face-guide">
+                                <div class="guide-corner top-left"></div>
+                                <div class="guide-corner top-right"></div>
+                                <div class="guide-corner bottom-left"></div>
+                                <div class="guide-corner bottom-right"></div>
+                            </div>
+                            <p class="guide-text">
+                                <span class="material-icons">face</span>
+                                Position yourself within the frame
+                            </p>
+                        </div>
+                        <div class="camera-status">
+                            <span class="status-dot"></span>
+                            <span>Live</span>
+                        </div>
+                    </div>
+
+                    <div class="camera-controls">
+                        <button class="btn btn-glass" (click)="cancelTryOnCamera()">
+                            <span class="material-icons">close</span>
+                            <span class="btn-text">Cancel</span>
+                        </button>
+                        <button class="btn btn-capture" (click)="captureTryOnPhoto()">
+                            <div class="capture-ring">
+                                <span class="material-icons">camera_alt</span>
+                            </div>
+                        </button>
+                        <button class="btn btn-glass" (click)="switchTryOnCamera()">
+                            <span class="material-icons">flip_camera_ios</span>
+                            <span class="btn-text">Flip</span>
+                        </button>
+                    </div>
+                </div>
+                }
+
+                <!-- Processing State -->
+                @if (tryOnLoading()) {
+                <div class="processing-container">
+                    <div class="processing-visual">
+                        @if (tryOnImage()) {
+                        <img [src]="'data:image/jpeg;base64,' + tryOnImage()" alt="Processing"
+                            class="processing-image" />
+                        }
+                        <div class="processing-ring"></div>
+                    </div>
+                    <h3>Processing Your Try-On...</h3>
+                    <p>Applying {{ currentTryOnItem()?.name || 'the style' }} to your photo</p>
+                    <div class="progress-dots">
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+                }
+
+                <!-- Result View -->
+                @if (tryOnMode() === 'result' && tryOnResult() && !tryOnLoading()) {
+                <div class="try-on-result">
+                    <div class="result-display">
+                        <img [src]="'data:image/jpeg;base64,' + tryOnImage()" alt="Virtual try-on result" />
+                        @if (tryOnResult()) {
+                        <div class="fit-scores">
+                            <div class="score-item">
+                                <span class="label">Fitting Score</span>
+                                <div class="score-bar">
+                                    <div class="fill" [style.width.%]="tryOnResult()!.fittingScore"></div>
+                                </div>
+                                <span class="value">{{ tryOnResult()!.fittingScore }}%</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="label">Style Match</span>
+                                <div class="score-bar">
+                                    <div class="fill" [style.width.%]="tryOnResult()!.styleMatch"></div>
+                                </div>
+                                <span class="value">{{ tryOnResult()!.styleMatch }}%</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="label">Color Match</span>
+                                <div class="score-bar">
+                                    <div class="fill" [style.width.%]="tryOnResult()!.colorMatch"></div>
+                                </div>
+                                <span class="value">{{ tryOnResult()!.colorMatch }}%</span>
+                            </div>
+                        </div>
+                        <div class="suggestions">
+                            <h4>Styling Suggestions</h4>
+                            <ul>
+                                @for (suggestion of tryOnResult()!.suggestions; track suggestion) {
+                                <li>{{ suggestion }}</li>
+                                }
+                            </ul>
+                        </div>
+                        }
+                    </div>
+                    <button class="btn btn-outline" (click)="resetTryOn()">
+                        <span class="material-icons">refresh</span>
+                        Try Another Photo
+                    </button>
+                </div>
+                }
+            </div>
+        </div>
+        }
+
+        <!-- Product Detail Modal -->
+        @if (selectedProduct()) {
+        <div class="modal-overlay" (click)="closeProductModal()">
+            <div class="modal-content product-modal" (click)="$event.stopPropagation()">
+                <button class="modal-close" (click)="closeProductModal()">
+                    <span class="material-icons">close</span>
+                </button>
+
+                <div class="product-detail">
+                    <div class="product-gallery">
+                        <div class="main-image">
+                            <img [src]="selectedProduct()!.imageUrl || 'https://images.pexels.com/photos/996336/pexels-photo-996336.jpeg?auto=compress&cs=tinysrgb&w=600'"
+                                [alt]="selectedProduct()!.name" [title]="selectedProduct()!.name" alt="iDazzle" />
+                        </div>
+                    </div>
+
+                    <div class="product-info">
+                        <span class="brand">{{ selectedProduct()!.brand }}</span>
+                        <h2>{{ selectedProduct()!.name }}</h2>
+
+                        <div class="price-section">
+                            <span class="current-price">\${{ selectedProduct()!.price.toFixed(2) }}</span>
+                            @if (selectedProduct()!.originalPrice && selectedProduct()!.discount) {
+                            <span class="original">\${{ $any(selectedProduct()!.originalPrice).toFixed(2) }}</span>
+                            <span class="discount">{{ $any(selectedProduct()!.discount) }}% OFF</span>
+                            }
+                        </div>
+
+                        <div class="rating-section">
+                            <div class="stars">
+                                @for (i of [1,2,3,4,5]; track i) {
+                                <span class="material-icons" [class.filled]="i <= selectedProduct()!.rating">
+                                    {{ i <= selectedProduct()!.rating ? 'star' : 'star_border' }} </span>
+                                        }
+                            </div>
+                            <span class="review-count">{{ selectedProduct()!.reviews }} reviews</span>
+                        </div>
+
+                        <div class="options-section">
+                            <div class="option-group">
+                                <label>Size</label>
+                                <div class="size-options">
+                                    @for (size of selectedProduct()!.sizes; track size) {
+                                    <button class="size-btn" [class.selected]="selectedSize() === size"
+                                        (click)="selectedSize.set(size)">
+                                        {{ size }}
+                                    </button>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="option-group">
+                                <label>Color</label>
+                                <div class="color-options">
+                                    @for (color of selectedProduct()!.colors; track color) {
+                                    <button class="color-btn" [class.selected]="selectedColor() === color"
+                                        (click)="selectedColor.set(color)">
+                                        {{ color }}
+                                    </button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="material-info">
+                            <span class="material-icons">info</span>
+                            Material: {{ selectedProduct()!.material }}
+                        </div>
+
+                        <!-- Availability Section -->
+                        <div class="availability-section">
+                            <h4>
+                                <span class="material-icons">store</span>
+                                Where to Buy
+                            </h4>
+                            <div class="stores-list">
+                                @for (store of selectedProduct()!.availability; track store.storeName) {
+                                <div class="store-item" [class.in-stock]="store.inStock">
+                                    <div class="store-info">
+                                        <span class="store-name">{{ store.storeName }}</span>
+                                        <span class="store-type">{{ store.storeType }}</span>
+                                        @if (store.location) {
+                                        <span class="store-location">
+                                            <span class="material-icons">location_on</span>
+                                            {{ store.location.address }}, {{ store.location.city }}
+                                            @if (store.location.distance) {
+                                            <span class="distance">({{ store.location.distance }} {{
+                                                store.location.distanceUnit }})</span>
+                                            }
+                                        </span>
+                                        }
+                                    </div>
+                                    <div class="store-price">
+                                        <span class="price">\${{ store.price.toFixed(2) }}</span>
+                                        <span class="stock-status" [class.in-stock]="store.inStock">
+                                            {{ store.inStock ? 'In Stock' : 'Out of Stock' }}
+                                        </span>
+                                    </div>
+                                    @if (store.url && store.inStock) {
+                                    <a [href]="store.url" target="_blank" class="btn btn-primary btn-sm">
+                                        <span class="material-icons">shopping_cart</span>
+                                        Shop Now
+                                    </a>
+                                    }
+                                </div>
+                                }
+                            </div>
+                        </div>
+
+                        @if (selectedProduct()!.virtualTryOnAvailable) {
+                        <button class="btn btn-primary btn-large" (click)="tryOnSelectedProduct()">
+                            <span class="material-icons">view_in_ar</span>
+                            Virtual Try-On
+                        </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+</section>

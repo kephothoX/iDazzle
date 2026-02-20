@@ -1,0 +1,169 @@
+<section class="about-page">
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero-section fade-in">
+            <div class="hero-content">
+                <h1>About IDazzle</h1>
+                <p class="hero-subtitle">Revolutionizing beauty through artificial intelligence</p>
+                <p class="hero-description">
+                    We're on a mission to make personalized beauty accessible to everyone.
+                    Using cutting-edge AI technology, we help you discover your unique beauty profile
+                    and find products that truly complement your natural features.
+                </p>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-card">
+                    <span class="material-icons">auto_awesome</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-section fade-in">
+            <div class="stat-card">
+                <div class="stat-number">5M+</div>
+                <div class="stat-label">Users Worldwide</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Countries Served</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Accuracy Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10K+</div>
+                <div class="stat-label">Beauty Products</div>
+            </div>
+        </div>
+
+        <!-- Mission Section -->
+        <div class="mission-section fade-in">
+            <div class="section-header">
+                <span class="material-icons">rocket_launch</span>
+                <h2>Our Mission</h2>
+            </div>
+            <div class="mission-content">
+                <p>
+                    At IDazzle, we believe that everyone deserves to feel confident and beautiful.
+                    Our mission is to eliminate the guesswork from beauty shopping by providing
+                    personalized recommendations based on your unique facial features, skin tone,
+                    and personal preferences.
+                </p>
+                <p>
+                    We combine advanced artificial intelligence with deep beauty expertise to create
+                    an experience that's both scientifically accurate and deeply personal. Our technology
+                    analyzes over 100 facial attributes to provide recommendations that are truly tailored to you.
+                </p>
+            </div>
+        </div>
+
+        <!-- Values Section -->
+        <div class="values-section fade-in">
+            <div class="section-header">
+                <span class="material-icons">favorite</span>
+                <h2>Our Values</h2>
+            </div>
+            <div class="values-grid">
+                @for (value of values; track value.title) {
+                <div class="value-card">
+                    <div class="value-icon">
+                        <span class="material-icons">{{ value.icon }}</span>
+                    </div>
+                    <h3>{{ value.title }}</h3>
+                    <p>{{ value.description }}</p>
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Journey Section -->
+        <div class="journey-section fade-in">
+            <div class="section-header">
+                <span class="material-icons">timeline</span>
+                <h2>Our Journey</h2>
+            </div>
+            <div class="timeline">
+                @for (milestone of milestones; track milestone.year; let i = $index) {
+                <div class="timeline-item" [class.reverse]="i % 2 === 1">
+                    <div class="timeline-content">
+                        <div class="year">{{ milestone.year }}</div>
+                        <h3>{{ milestone.title }}</h3>
+                        <p>{{ milestone.description }}</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Team Section -->
+        <div class="team-section fade-in">
+            <div class="section-header">
+                <span class="material-icons">groups</span>
+                <h2>Leadership Team</h2>
+            </div>
+            <div class="team-grid">
+                @for (member of teamMembers; track member.name) {
+                <div class="team-card">
+                    <div class="member-avatar">{{ member.image }}</div>
+                    <h3>{{ member.name }}</h3>
+                    <div class="member-role">{{ member.role }}</div>
+                    <p>{{ member.bio }}</p>
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Technology Section -->
+        <div class="technology-section fade-in">
+            <div class="section-header">
+                <span class="material-icons">psychology</span>
+                <h2>Our Technology</h2>
+            </div>
+            <div class="tech-content">
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <span class="material-icons">face_retouching_natural</span>
+                    </div>
+                    <h3>Face Analysis AI</h3>
+                    <p>
+                        Our proprietary AI analyzes facial features, skin conditions, and undertones
+                        with 98% accuracy, providing insights that help you understand your unique beauty profile.
+                    </p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <span class="material-icons">view_in_ar</span>
+                    </div>
+                    <h3>Virtual Try-On</h3>
+                    <p>
+                        Experience products before you buy with our AR-powered virtual try-on technology.
+                        See how makeup, skincare, and fashion items look on you in real-time.
+                    </p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <span class="material-icons">recommend</span>
+                    </div>
+                    <h3>Smart Recommendations</h3>
+                    <p>
+                        Our machine learning algorithms learn from millions of data points to provide
+                        personalized product recommendations that match your unique characteristics.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section fade-in">
+            <h2>Ready to Discover Your Beauty Profile?</h2>
+            <p>Join millions of users who have found their perfect beauty match with IDazzle.</p>
+            <a routerLink="/analyze" class="btn btn-primary">
+                <span class="material-icons">face_retouching_natural</span>
+                Start Your Analysis
+            </a>
+        </div>
+    </div>
+</section>

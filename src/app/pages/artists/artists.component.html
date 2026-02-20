@@ -1,0 +1,288 @@
+<section class="artists-page">
+    <div class="container">
+        <!-- Header -->
+        <div class="page-header text-center fade-in">
+            <h1>Makeup Artists</h1>
+            <p>Connect with professional makeup artists matched to your beauty profile</p>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="search-section fade-in">
+            <div class="search-bar">
+                <span class="material-icons">search</span>
+                <input type="text" placeholder="Search artists by name or specialty..." [(ngModel)]="searchQuery"
+                    (ngModelChange)="filterArtists()" />
+            </div>
+
+            <div class="filter-pills">
+                @for (specialty of specialties; track specialty) {
+                <button class="pill" [class.active]="selectedSpecialty === specialty"
+                    (click)="selectSpecialty(specialty)">
+                    {{ specialty }}
+                </button>
+                }
+            </div>
+        </div>
+
+        <!-- Artists Grid -->
+        <div class="artists-grid">
+            @for (artist of filteredArtists(); track artist.id) {
+            <div class="artist-card card fade-in">
+                <div class="artist-header">
+                    <div class="artist-avatar">
+                        <span class="avatar-placeholder">{{ getInitials(artist.name) }}</span>
+                    </div>
+                    <div class="availability-badge" [class.available]="artist.available">
+                        <span class="dot"></span>
+                        {{ artist.available ? 'Available' : 'Busy' }}
+                    </div>
+                </div>
+
+                <div class="artist-info">
+                    <h3>{{ artist.name }}</h3>
+                    <div class="artist-rating">
+                        @for (star of [1,2,3,4,5]; track star) {
+                        <span class="material-icons star" [class.filled]="star <= artist.rating">
+                            {{ star <= artist.rating ? 'star' : 'star_border' }} </span>
+                                }
+                                <span class="rating-text">{{ artist.rating.toFixed(1) }} ({{ artist.reviews }}
+                                    reviews)</span>
+                    </div>
+
+                    <div class="artist-location">
+                        <span class="material-icons">location_on</span>
+                        {{ artist.location }}
+                    </div>
+
+                    <div class="artist-specialties">
+                        @for (spec of artist.specialty.slice(0, 3); track spec) {
+                        <span class="specialty-tag">{{ spec }}</span>
+                        }
+                    </div>
+
+                    <p class="artist-bio">{{ artist.bio }}</p>
+
+                    <div class="artist-meta">
+                        <div class="meta-item">
+                            <span class="material-icons">work_history</span>
+                            <span>{{ artist.experience }}+ years</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="material-icons">payments</span>
+                            <span>{{ artist.priceRange }}</span>
+                        </div>
+                    </div>
+
+                    <div class="artist-actions">
+                        <button class="btn btn-outline btn-sm" (click)="viewPortfolio(artist)">
+                            <span class="material-icons">collections</span>
+                            Portfolio
+                        </button>
+                        <button class="btn btn-primary btn-sm" [disabled]="!artist.available"
+                            (click)="bookArtist(artist)">
+                            <span class="material-icons">calendar_today</span>
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+
+        @if (filteredArtists().length === 0) {
+        <div class="no-results text-center">
+            <span class="material-icons">person_search</span>
+            <h3>No artists found</h3>
+            <p>Try adjusting your search or filters</p>
+            <button class="btn btn-primary" (click)="resetFilters()">Show All Artists</button>
+        </div>
+        }
+
+        <!-- CTA Section -->
+        <div class="cta-section fade-in">
+            <div class="cta-card card">
+                <div class="cta-icon">
+                    <span class="material-icons">brush</span>
+                </div>
+                <h3>Are you a makeup artist?</h3>
+                <p>Join our platform and connect with clients looking for your expertise</p>
+                <button class="btn btn-primary" (click)="openApplyModal()">
+                    <span class="material-icons">add</span>
+                    Join as Artist
+                </button>
+            </div>
+
+            <div class="cta-card card">
+                <div class="cta-icon">
+                    <span class="material-icons">face_retouching_natural</span>
+                </div>
+                <h3>Get matched with artists</h3>
+                <p>Complete your face analysis to get artists matched to your beauty profile</p>
+                <a routerLink="/analyze" class="btn btn-primary">
+                    <span class="material-icons">auto_awesome</span>
+                    Start Analysis
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portfolio Modal -->
+    @if (showPortfolioModal && selectedArtist()) {
+    <div class="modal-overlay" (click)="closePortfolioModal()">
+        <div class="modal-content" (click)="$event.stopPropagation()">
+            <button class="modal-close" (click)="closePortfolioModal()">
+                <span class="material-icons">close</span>
+            </button>
+
+            <h2>{{ selectedArtist()!.name }}'s Portfolio</h2>
+            <p class="portfolio-bio">{{ selectedArtist()!.bio }}</p>
+
+            <div class="portfolio-gallery">
+                <div class="portfolio-placeholder">
+                    <span class="material-icons">collections</span>
+                    <p>Portfolio images would be displayed here</p>
+                </div>
+            </div>
+
+            <div class="portfolio-meta">
+                <div class="meta-item">
+                    <span class="material-icons">work_history</span>
+                    <span>{{ selectedArtist()!.experience }}+ years experience</span>
+                </div>
+                <div class="meta-item">
+                    <span class="material-icons">star</span>
+                    <span>{{ selectedArtist()!.rating }} rating ({{ selectedArtist()!.reviews }} reviews)</span>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" (click)="bookArtist(selectedArtist()!)"
+                [disabled]="!selectedArtist()!.available">
+                <span class="material-icons">calendar_today</span>
+                Book Now
+            </button>
+        </div>
+    </div>
+    }
+
+    <!-- Booking Modal -->
+    @if (showBookingModal && selectedArtist()) {
+    <div class="modal-overlay" (click)="closeBookingModal()">
+        <div class="modal-content booking-modal" (click)="$event.stopPropagation()">
+            <button class="modal-close" (click)="closeBookingModal()">
+                <span class="material-icons">close</span>
+            </button>
+
+            <h2>Book {{ selectedArtist()!.name }}</h2>
+
+            <div class="artist-summary">
+                <div class="artist-avatar">
+                    <span class="avatar-placeholder">{{ getInitials(selectedArtist()!.name) }}</span>
+                </div>
+                <div class="artist-details">
+                    <h3>{{ selectedArtist()!.name }}</h3>
+                    <span class="specialty">{{ selectedArtist()!.specialty.join(', ') }}</span>
+                    <span class="price-range">{{ selectedArtist()!.priceRange }}</span>
+                </div>
+            </div>
+
+            <form class="booking-form" (ngSubmit)="confirmBooking()">
+                <div class="form-group">
+                    <label for="date">Preferred Date</label>
+                    <input type="date" id="date" required />
+                </div>
+                <div class="form-group">
+                    <label for="time">Preferred Time</label>
+                    <select id="time" required>
+                        <option value="">Select a time</option>
+                        <option value="morning">Morning (9AM - 12PM)</option>
+                        <option value="afternoon">Afternoon (12PM - 5PM)</option>
+                        <option value="evening">Evening (5PM - 8PM)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="service">Service Type</label>
+                    <select id="service" required>
+                        <option value="">Select a service</option>
+                        @for (spec of selectedArtist()!.specialty; track spec) {
+                        <option [value]="spec">{{ spec }}</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Additional Notes</label>
+                    <textarea id="notes" rows="3" placeholder="Any special requests or notes..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <span class="material-icons">send</span>
+                    Send Booking Request
+                </button>
+            </form>
+        </div>
+    </div>
+    }
+
+    <!-- Apply Modal -->
+    @if (showApplyModal) {
+    <div class="modal-overlay" (click)="closeApplyModal()">
+        <div class="modal-content apply-modal" (click)="$event.stopPropagation()">
+            <button class="modal-close" (click)="closeApplyModal()">
+                <span class="material-icons">close</span>
+            </button>
+
+            <h2>Join as a Makeup Artist</h2>
+            <p>Fill out the form below to apply to join our platform</p>
+
+            <form class="apply-form" (ngSubmit)="submitApplication()">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" required />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required />
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" required />
+                </div>
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="City, State" required />
+                </div>
+                <div class="form-group">
+                    <label for="specialties">Specialties</label>
+                    <select id="specialties" multiple required>
+                        @for (spec of specialties.slice(1); track spec) {
+                        <option [value]="spec">{{ spec }}</option>
+                        }
+                    </select>
+                    <small>Hold Ctrl/Cmd to select multiple</small>
+                </div>
+                <div class="form-group">
+                    <label for="experience">Years of Experience</label>
+                    <input type="number" id="experience" min="1" max="50" required />
+                </div>
+                <div class="form-group">
+                    <label for="portfolio">Portfolio URL (optional)</label>
+                    <input type="url" id="portfolio" placeholder="https://your-portfolio.com" />
+                </div>
+                <div class="form-group">
+                    <label for="bio">About Yourself</label>
+                    <textarea id="bio" rows="4" placeholder="Tell us about your experience and style..."
+                        required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <span class="material-icons">send</span>
+                    Submit Application
+                </button>
+            </form>
+        </div>
+    </div>
+    }
+</section>

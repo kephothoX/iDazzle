@@ -1,0 +1,13 @@
+{
+    "/api": {
+        "target": "http://localhost:4000",
+        "secure": false,
+        "logLevel": "debug",
+        "changeOrigin": true
+    },
+    "/health": {
+        "target": "http://localhost:4000",
+        "secure": false,
+        "logLevel": "debug"
+    }
+}

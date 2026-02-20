@@ -1,0 +1,209 @@
+@if (isVisible()) {
+<div class="modal-overlay" (click)="close()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+        <button class="modal-close" (click)="close()" aria-label="Close modal">
+            <span class="material-icons">close</span>
+        </button>
+
+        <!-- Header -->
+        <div class="modal-header">
+            <div class="header-icon">
+                <span class="material-icons">view_in_ar</span>
+            </div>
+            <h2>Virtual Try-On</h2>
+            @if (config) {
+            <p class="product-info">
+                {{ config.productName }}
+                @if (config.productBrand) {
+                <span class="brand">by {{ config.productBrand }}</span>
+                }
+            </p>
+            }
+        </div>
+
+        <!-- Mode Selection -->
+        @if (mode() === 'select') {
+        <div class="mode-selection">
+            <div class="mode-card" (click)="startCamera()" tabindex="0" role="button"
+                aria-label="Take a photo using camera">
+                <div class="mode-icon camera-icon">
+                    <span class="material-icons">photo_camera</span>
+                </div>
+                <h3>Use Camera</h3>
+                <p>Take a live selfie with your device camera</p>
+                <div class="mode-badge">
+                    <span class="material-icons">recommend</span>
+                    Recommended
+                </div>
+            </div>
+
+            <div class="mode-card" (click)="triggerFileInput()" tabindex="0" role="button"
+                aria-label="Upload a photo from device">
+                <div class="mode-icon upload-icon">
+                    <span class="material-icons">upload_file</span>
+                </div>
+                <h3>Upload Photo</h3>
+                <p>Choose an existing photo from your device</p>
+                <input type="file" #fileInput accept="image/*" (change)="onFileSelected($event)" style="display: none"
+                    aria-hidden="true" />
+            </div>
+        </div>
+        }
+
+        <!-- Camera View -->
+        @if (mode() === 'camera') {
+        <div class="camera-container">
+            <div class="camera-wrapper">
+                <video #videoElement autoplay playsinline class="camera-feed" aria-label="Camera preview"></video>
+                <div class="camera-overlay">
+                    <div class="face-guide">
+                        <div class="guide-corner top-left"></div>
+                        <div class="guide-corner top-right"></div>
+                        <div class="guide-corner bottom-left"></div>
+                        <div class="guide-corner bottom-right"></div>
+                        <div class="guide-pulse"></div>
+                    </div>
+                    <p class="guide-text">
+                        <span class="material-icons">face</span>
+                        Position your face within the frame
+                    </p>
+                </div>
+                <div class="camera-status">
+                    <span class="status-dot"></span>
+                    <span>Live</span>
+                </div>
+            </div>
+
+            <div class="camera-controls">
+                <button class="btn btn-glass" (click)="cancelCamera()" aria-label="Cancel camera">
+                    <span class="material-icons">close</span>
+                    <span class="btn-text">Cancel</span>
+                </button>
+                <button class="btn btn-capture" (click)="capturePhoto()" aria-label="Capture photo">
+                    <div class="capture-ring">
+                        <span class="material-icons">camera_alt</span>
+                    </div>
+                </button>
+                <button class="btn btn-glass" (click)="switchCamera()" aria-label="Switch camera">
+                    <span class="material-icons">flip_camera_ios</span>
+                    <span class="btn-text">Flip</span>
+                </button>
+            </div>
+        </div>
+        }
+
+        <!-- Processing State -->
+        @if (isProcessing()) {
+        <div class="processing-container">
+            <div class="processing-visual">
+                @if (capturedImage()) {
+                <img [src]="'data:image/jpeg;base64,' + capturedImage()" alt="Processing" class="processing-image" />
+                }
+                <div class="scan-effect"></div>
+                <div class="processing-ring"></div>
+            </div>
+            <div class="processing-content">
+                <div class="processing-icon">
+                    <span class="material-icons">auto_awesome</span>
+                </div>
+                <h3>Processing Your Try-On...</h3>
+                <p>Applying {{ config?.productName || 'the product' }} to your photo</p>
+                <div class="progress-dots">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        </div>
+        }
+
+        <!-- Result View -->
+        @if (mode() === 'result' && result()) {
+        <div class="result-container">
+            <div class="result-image">
+                @if (resultImage()) {
+                <img [src]="resultImage()" alt="Try-on result" />
+                } @else {
+                <div class="result-placeholder">
+                    <img [src]="'data:image/jpeg;base64,' + capturedImage()" alt="Original" class="original-image" />
+                    <div class="applied-badge">
+                        <span class="material-icons">check_circle</span>
+                        Applied
+                    </div>
+                </div>
+                }
+            </div>
+
+            <div class="result-scores">
+                <h4>Analysis Results</h4>
+                <div class="scores-grid">
+                    <div class="score-item">
+                        <div class="score-circle" [style.background]="getScoreGradient(result()!.fittingScore)">
+                            <span class="score-value">{{ result()!.fittingScore }}</span>
+                        </div>
+                        <span class="label">Fitting Score</span>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-circle" [style.background]="getScoreGradient(result()!.styleMatch)">
+                            <span class="score-value">{{ result()!.styleMatch }}</span>
+                        </div>
+                        <span class="label">Style Match</span>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-circle" [style.background]="getScoreGradient(result()!.colorMatch)">
+                            <span class="score-value">{{ result()!.colorMatch }}</span>
+                        </div>
+                        <span class="label">Color Match</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="suggestions">
+                <h4>
+                    <span class="material-icons">lightbulb</span>
+                    Styling Suggestions
+                </h4>
+                <ul>
+                    @for (suggestion of result()!.suggestions; track suggestion) {
+                    <li>
+                        <span class="material-icons">check</span>
+                        {{ suggestion }}
+                    </li>
+                    }
+                </ul>
+            </div>
+
+            <div class="result-actions">
+                <button class="btn btn-outline" (click)="retake()">
+                    <span class="material-icons">refresh</span>
+                    Try Again
+                </button>
+                <button class="btn btn-primary" (click)="saveResult()">
+                    <span class="material-icons">download</span>
+                    Save
+                </button>
+                <button class="btn btn-secondary" (click)="shareResult()">
+                    <span class="material-icons">share</span>
+                    Share
+                </button>
+            </div>
+        </div>
+        }
+
+        <!-- Error State -->
+        @if (error()) {
+        <div class="error-container">
+            <div class="error-icon-wrapper">
+                <span class="material-icons error-icon">error_outline</span>
+            </div>
+            <h3>Oops! Something went wrong</h3>
+            <p>{{ error() }}</p>
+            <button class="btn btn-primary" (click)="retake()">
+                <span class="material-icons">refresh</span>
+                Try Again
+            </button>
+        </div>
+        }
+    </div>
+</div>
+}

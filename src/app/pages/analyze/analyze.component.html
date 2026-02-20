@@ -1,0 +1,173 @@
+<section class="analyze-page">
+    <div class="container">
+        <div class="analyze-header text-center fade-in">
+            <div class="header-icon">
+                <span class="material-icons">face_retouching_natural</span>
+            </div>
+            <h1>Face Analysis</h1>
+            <p>Take a photo or upload an image to get your personalized beauty analysis</p>
+        </div>
+
+        <div class="analyze-content">
+            <!-- Mode Selection -->
+            @if (!capturedImage() && !isAnalyzing()) {
+            <div class="mode-selection fade-in">
+                <div class="mode-card card" (click)="startCamera()" [class.active]="mode() === 'camera'" tabindex="0"
+                    role="button" aria-label="Take a photo using camera">
+                    <div class="mode-icon camera-icon">
+                        <span class="material-icons">photo_camera</span>
+                    </div>
+                    <h3>Use Camera</h3>
+                    <p>Take a live selfie with your device camera</p>
+                    <div class="mode-badge">
+                        <span class="material-icons">recommend</span>
+                        Recommended
+                    </div>
+                </div>
+
+                <div class="mode-card card" (click)="triggerFileInput()" tabindex="0" role="button"
+                    aria-label="Upload a photo from device">
+                    <div class="mode-icon upload-icon">
+                        <span class="material-icons">upload_file</span>
+                    </div>
+                    <h3>Upload Photo</h3>
+                    <p>Choose an existing photo from your device</p>
+                    <input type="file" #fileInput accept="image/*" (change)="onFileSelected($event)"
+                        style="display: none" aria-hidden="true" />
+                </div>
+            </div>
+            }
+
+            <!-- Camera View -->
+            @if (mode() === 'camera' && !capturedImage()) {
+            <div class="camera-container fade-in">
+                <div class="camera-wrapper">
+                    <video #videoElement autoplay playsinline class="camera-feed" aria-label="Camera preview"></video>
+                    <div class="camera-overlay">
+                        <div class="face-guide">
+                            <div class="guide-corner top-left"></div>
+                            <div class="guide-corner top-right"></div>
+                            <div class="guide-corner bottom-left"></div>
+                            <div class="guide-corner bottom-right"></div>
+                            <div class="guide-pulse"></div>
+                        </div>
+                        <p class="guide-text">
+                            <span class="material-icons">face</span>
+                            Position your face within the frame
+                        </p>
+                    </div>
+                    <div class="camera-status">
+                        <span class="status-dot"></span>
+                        <span>Live</span>
+                    </div>
+                </div>
+
+                <div class="camera-controls">
+                    <button class="btn btn-glass" (click)="cancelCamera()" aria-label="Cancel camera">
+                        <span class="material-icons">close</span>
+                        <span class="btn-text">Cancel</span>
+                    </button>
+                    <button class="btn btn-capture" (click)="capturePhoto()" aria-label="Capture photo">
+                        <div class="capture-ring">
+                            <span class="material-icons">camera_alt</span>
+                        </div>
+                    </button>
+                    <button class="btn btn-glass" (click)="switchCamera()" aria-label="Switch camera">
+                        <span class="material-icons">flip_camera_ios</span>
+                        <span class="btn-text">Flip</span>
+                    </button>
+                </div>
+            </div>
+            }
+
+            <!-- Preview Image -->
+            @if (capturedImage() && !isAnalyzing()) {
+            <div class="preview-container fade-in">
+                <div class="preview-wrapper">
+                    <img [src]="'data:image/jpeg;base64,' + capturedImage()" alt="Captured photo"
+                        class="preview-image" />
+                    <div class="preview-overlay">
+                        <div class="preview-badge">
+                            <span class="material-icons">check_circle</span>
+                            Ready for Analysis
+                        </div>
+                    </div>
+                </div>
+
+                <div class="preview-controls">
+                    <button class="btn btn-outline" (click)="retake()">
+                        <span class="material-icons">refresh</span>
+                        Retake
+                    </button>
+                    <button class="btn btn-primary btn-analyze" (click)="analyzePhoto()">
+                        <span class="material-icons">auto_awesome</span>
+                        Start Analysis
+                    </button>
+                </div>
+            </div>
+            }
+
+            <!-- Loading State -->
+            @if (isAnalyzing()) {
+            <div class="analyzing-container fade-in">
+                <div class="analyzing-visual">
+                    <div class="analyzing-ring"></div>
+                    @if (capturedImage()) {
+                    <img [src]="'data:image/jpeg;base64,' + capturedImage()" alt="Analyzing" class="analyzing-image" />
+                    }
+                    <div class="scan-effect"></div>
+                </div>
+                <div class="analyzing-content">
+                    <div class="analyzing-icon">
+                        <span class="material-icons">psychology</span>
+                    </div>
+                    <h3>Analyzing Your Face...</h3>
+                    <p>{{ analysisStep() }}</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" [style.width.%]="analysisProgress()"></div>
+                    </div>
+                    <div class="progress-text">{{ analysisProgress() }}%</div>
+                </div>
+            </div>
+            }
+
+            <!-- Error State -->
+            @if (error()) {
+            <div class="error-container fade-in">
+                <div class="error-icon-wrapper">
+                    <span class="material-icons error-icon">error_outline</span>
+                </div>
+                <h3>Analysis Failed</h3>
+                <p>{{ error() }}</p>
+                <button class="btn btn-primary" (click)="retake()">
+                    <span class="material-icons">refresh</span>
+                    Try Again
+                </button>
+            </div>
+            }
+        </div>
+
+        <!-- Tips Section -->
+        @if (!capturedImage() && !isAnalyzing()) {
+        <div class="tips-section fade-in">
+            <h3>
+                <span class="material-icons">tips_and_updates</span>
+                Tips for Best Results
+            </h3>
+            <div class="tips-grid">
+                @for (tip of tips; track tip.title) {
+                <div class="tip-item">
+                    <div class="tip-icon">
+                        <span class="material-icons">{{ tip.icon }}</span>
+                    </div>
+                    <div class="tip-content">
+                        <strong>{{ tip.title }}</strong>
+                        <p>{{ tip.description }}</p>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+        }
+    </div>
+</section>

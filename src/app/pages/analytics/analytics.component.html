@@ -1,0 +1,320 @@
+<section class="analytics-page">
+    <div class="container">
+        <!-- Header -->
+        <div class="page-header fade-in">
+            <div class="header-content">
+                <h1>
+                    <span class="material-icons">analytics</span>
+                    Analytics Dashboard
+                </h1>
+                <p>Track how your products and services are being consumed</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-outline" (click)="refreshData()">
+                    <span class="material-icons">refresh</span>
+                    Refresh
+                </button>
+                <button class="btn btn-primary" (click)="exportAnalytics()">
+                    <span class="material-icons">download</span>
+                    Export Data
+                </button>
+            </div>
+        </div>
+
+        @if (metrics) {
+        <!-- Key Metrics -->
+        <div class="metrics-grid fade-in">
+            <div class="metric-card">
+                <div class="metric-icon analyses">
+                    <span class="material-icons">face_retouching_natural</span>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-value">{{ formatNumber(metrics.totalAnalyses) }}</div>
+                    <div class="metric-label">Face Analyses</div>
+                </div>
+                <div class="metric-trend positive">
+                    <span class="material-icons">trending_up</span>
+                    <span>+12%</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon tryons">
+                    <span class="material-icons">view_in_ar</span>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-value">{{ formatNumber(metrics.totalTryOns) }}</div>
+                    <div class="metric-label">Virtual Try-Ons</div>
+                </div>
+                <div class="metric-trend positive">
+                    <span class="material-icons">trending_up</span>
+                    <span>+8%</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon views">
+                    <span class="material-icons">visibility</span>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-value">{{ formatNumber(metrics.totalProductViews) }}</div>
+                    <div class="metric-label">Product Views</div>
+                </div>
+                <div class="metric-trend positive">
+                    <span class="material-icons">trending_up</span>
+                    <span>+15%</span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon visitors">
+                    <span class="material-icons">people</span>
+                </div>
+                <div class="metric-content">
+                    <div class="metric-value">{{ formatNumber(metrics.uniqueVisitors) }}</div>
+                    <div class="metric-label">Unique Visitors</div>
+                </div>
+                <div class="metric-trend positive">
+                    <span class="material-icons">trending_up</span>
+                    <span>+5%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section fade-in">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Daily Activity</h3>
+                    <div class="chart-legend">
+                        <span class="legend-item analyses">
+                            <span class="dot"></span>
+                            Analyses
+                        </span>
+                        <span class="legend-item tryons">
+                            <span class="dot"></span>
+                            Try-Ons
+                        </span>
+                    </div>
+                </div>
+                <div class="chart-body">
+                    <div class="bar-chart">
+                        @for (label of chartData.labels; track label; let i = $index) {
+                        <div class="chart-column">
+                            <div class="bars">
+                                <div class="bar analyses"
+                                    [style.height.%]="getBarHeight(chartData.analyses[i], getMaxValue(chartData.analyses))">
+                                </div>
+                                <div class="bar tryons"
+                                    [style.height.%]="getBarHeight(chartData.tryOns[i], getMaxValue(chartData.tryOns))">
+                                </div>
+                            </div>
+                            <div class="label">{{ label }}</div>
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Two Column Section -->
+        <div class="two-column fade-in">
+            <!-- Top Products -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="material-icons">star</span>
+                    <h3>Top Products</h3>
+                </div>
+                <div class="card-body">
+                    @if (metrics.topProducts.length > 0) {
+                    <div class="product-list">
+                        @for (product of metrics.topProducts; track product.productId) {
+                        <div class="product-item">
+                            <div class="product-rank">{{ $index + 1 }}</div>
+                            <div class="product-info">
+                                <div class="product-name">{{ product.productName }}</div>
+                                <div class="product-stats">
+                                    <span>{{ product.views }} views</span>
+                                    <span>•</span>
+                                    <span>{{ product.tryOns }} try-ons</span>
+                                </div>
+                            </div>
+                            <div class="product-conversion">
+                                <div class="conversion-value">{{ product.conversionRate }}%</div>
+                                <div class="conversion-label">conversion</div>
+                            </div>
+                        </div>
+                        }
+                    </div>
+                    } @else {
+                    <div class="empty-state">
+                        <span class="material-icons">inventory_2</span>
+                        <p>No product data yet</p>
+                    </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Category Distribution -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="material-icons">pie_chart</span>
+                    <h3>Category Distribution</h3>
+                </div>
+                <div class="card-body">
+                    @if (metrics.topCategories.length > 0) {
+                    <div class="category-list">
+                        @for (category of metrics.topCategories; track category.category) {
+                        <div class="category-item">
+                            <div class="category-name">{{ category.category }}</div>
+                            <div class="category-bar">
+                                <div class="fill" [style.width.%]="category.percentage"></div>
+                            </div>
+                            <div class="category-value">{{ category.percentage }}%</div>
+                        </div>
+                        }
+                    </div>
+                    } @else {
+                    <div class="empty-state">
+                        <span class="material-icons">category</span>
+                        <p>No category data yet</p>
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Demographics Section -->
+        <div class="demographics-section fade-in">
+            <div class="section-header">
+                <span class="material-icons">diversity_3</span>
+                <h2>User Demographics</h2>
+            </div>
+            <div class="demographics-grid">
+                <!-- Age Groups -->
+                <div class="demo-card">
+                    <h4>Age Groups</h4>
+                    <div class="demo-chart">
+                        @for (group of metrics.demographics.ageGroups; track group.range) {
+                        <div class="demo-row">
+                            <div class="demo-label">{{ group.range }}</div>
+                            <div class="demo-bar">
+                                <div class="fill" [style.width.%]="group.percentage"></div>
+                            </div>
+                            <div class="demo-value">{{ group.percentage }}%</div>
+                        </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Skin Tones -->
+                <div class="demo-card">
+                    <h4>Skin Tones</h4>
+                    <div class="demo-chart">
+                        @for (tone of metrics.demographics.skinTones; track tone.tone) {
+                        <div class="demo-row">
+                            <div class="demo-label">{{ tone.tone }}</div>
+                            <div class="demo-bar">
+                                <div class="fill" [style.width.%]="tone.percentage"></div>
+                            </div>
+                            <div class="demo-value">{{ tone.percentage }}%</div>
+                        </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Undertones -->
+                <div class="demo-card">
+                    <h4>Undertones</h4>
+                    <div class="demo-chart">
+                        @for (ut of metrics.demographics.undertones; track ut.type) {
+                        <div class="demo-row">
+                            <div class="demo-label">{{ ut.type }}</div>
+                            <div class="demo-bar">
+                                <div class="fill" [style.width.%]="ut.percentage"></div>
+                            </div>
+                            <div class="demo-value">{{ ut.percentage }}%</div>
+                        </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Locations -->
+                <div class="demo-card">
+                    <h4>Top Locations</h4>
+                    <div class="demo-chart">
+                        @for (loc of metrics.demographics.locations; track loc.country) {
+                        <div class="demo-row">
+                            <div class="demo-label">{{ loc.country }}</div>
+                            <div class="demo-bar">
+                                <div class="fill" [style.width.%]="loc.percentage"></div>
+                            </div>
+                            <div class="demo-value">{{ loc.percentage }}%</div>
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="activity-section fade-in">
+            <div class="section-header">
+                <span class="material-icons">history</span>
+                <h2>Recent Activity</h2>
+            </div>
+            <div class="activity-list">
+                @for (event of metrics.recentActivity; track event.timestamp) {
+                <div class="activity-item">
+                    <div class="activity-icon" [class]="event.type">
+                        <span class="material-icons">
+                            @switch (event.type) {
+                            @case ('face_analysis') { face_retouching_natural }
+                            @case ('virtual_try_on') { view_in_ar }
+                            @case ('product_view') { inventory_2 }
+                            @case ('product_click') { touch_app }
+                            @case ('page_view') { visibility }
+                            @case ('search') { search }
+                            @case ('share') { share }
+                            @case ('download') { download }
+                            @default { activity }
+                            }
+                        </span>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-type">
+                            @switch (event.type) {
+                            @case ('face_analysis') { Face Analysis }
+                            @case ('virtual_try_on') { Virtual Try-On }
+                            @case ('product_view') { Product View }
+                            @case ('product_click') { Product Click }
+                            @case ('page_view') { Page View }
+                            @case ('search') { Search }
+                            @case ('share') { Share }
+                            @case ('download') { Download }
+                            @default { {{ event.type }} }
+                            }
+                        </div>
+                        <div class="activity-details">
+                            @if (event.data) {
+                            <span>{{ event.data | json }}</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="activity-time">
+                        {{ event.timestamp | date:'short' }}
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+        }
+
+        @if (!metrics) {
+        <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Loading analytics...</p>
+        </div>
+        }
+    </div>
+</section>

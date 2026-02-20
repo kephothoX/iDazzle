@@ -1,0 +1,1130 @@
+/* Hero Section */
+.hero {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    padding: 60px 0;
+
+    .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+    }
+}
+
+.hero-content {
+    color: var(--text-light);
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    margin-bottom: 24px;
+
+    .highlight {
+        display: block;
+        background: linear-gradient(135deg, #ff6b9d, #c44569);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    margin-bottom: 32px;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+}
+
+.hero-features {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+
+    .hero-feature {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.875rem;
+        opacity: 0.9;
+
+        .material-icons {
+            font-size: 18px;
+            color: var(--primary-color);
+        }
+    }
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.face-scan-animation {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .scan-circle {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        animation: pulse-ring 2s ease-out infinite;
+    }
+
+    .scan-line {
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        animation: scan-move 2s ease-in-out infinite;
+    }
+
+    .face-icon {
+        font-size: 120px;
+        filter: drop-shadow(0 0 30px rgba(233, 30, 99, 0.5));
+    }
+}
+
+@keyframes pulse-ring {
+    0% {
+        transform: scale(0.8);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.2);
+        opacity: 0;
+    }
+}
+
+@keyframes scan-move {
+
+    0%,
+    100% {
+        transform: translateY(-100px);
+    }
+
+    50% {
+        transform: translateY(100px);
+    }
+}
+
+/* Features Section */
+.features {
+    padding: 100px 0;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--text-light);
+    margin-bottom: 16px;
+}
+
+.section-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.125rem;
+    margin-bottom: 60px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.feature-card {
+    text-align: center;
+    padding: 32px 24px;
+    cursor: pointer;
+    transition: transform 0.3s;
+
+    &:hover {
+        transform: translateY(-8px);
+    }
+
+    .feature-icon {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .material-icons {
+            font-size: 32px;
+            color: var(--text-light);
+        }
+    }
+
+    h3 {
+        font-size: 1.25rem;
+        margin-bottom: 12px;
+        color: var(--text-primary);
+    }
+
+    p {
+        color: var(--text-secondary);
+        line-height: 1.6;
+        font-size: 0.875rem;
+        margin-bottom: 16px;
+    }
+
+    .feature-highlights {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: center;
+    }
+
+    .highlight-tag {
+        padding: 4px 10px;
+        background: var(--primary-light);
+        color: var(--primary-dark);
+        border-radius: 10px;
+        font-size: 0.7rem;
+    }
+}
+
+/* Analysis Preview Section */
+.analysis-preview {
+    padding: 100px 0;
+}
+
+.preview-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.preview-text {
+    color: var(--text-light);
+
+    h2 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 1.125rem;
+        opacity: 0.9;
+        margin-bottom: 24px;
+    }
+}
+
+.analysis-list {
+    list-style: none;
+    margin-bottom: 32px;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 1rem;
+
+        .material-icons {
+            color: var(--primary-color);
+        }
+    }
+}
+
+.preview-visual {
+    .analysis-card {
+        padding: 32px;
+
+        .analysis-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            font-weight: 600;
+            color: var(--primary-color);
+
+            .material-icons {
+                font-size: 28px;
+            }
+        }
+
+        .analysis-metrics {
+            display: grid;
+            gap: 16px;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+
+            &-label {
+                color: var(--text-secondary);
+            }
+
+            &-value {
+                font-weight: 600;
+                color: var(--text-primary);
+
+                &.badge {
+                    padding: 4px 12px;
+                    border-radius: 12px;
+                    font-size: 0.75rem;
+
+                    &.warm {
+                        background: linear-gradient(135deg, #f6d365, #fda085);
+                        color: white;
+                    }
+                }
+            }
+        }
+
+        .metric-bar {
+            padding-top: 12px;
+
+            .metric-label {
+                display: block;
+                color: var(--text-secondary);
+                margin-bottom: 8px;
+            }
+
+            .bar-container {
+                height: 8px;
+                background: rgba(0, 0, 0, 0.1);
+                border-radius: 4px;
+                overflow: hidden;
+                margin-bottom: 8px;
+            }
+
+            .bar-fill {
+                height: 100%;
+                background: var(--background-gradient);
+                border-radius: 4px;
+                transition: width 1s ease;
+            }
+
+            .metric-percent {
+                font-weight: 600;
+                color: var(--primary-color);
+            }
+        }
+    }
+}
+
+/* Skincare Preview */
+.skincare-preview {
+    padding: 100px 0;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.skincare-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.skincare-visual {
+    .remedy-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .remedy-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 20px 24px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 12px;
+        box-shadow: var(--shadow-soft);
+
+        .emoji {
+            font-size: 2rem;
+        }
+
+        h4 {
+            flex: 1;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .tag {
+            padding: 4px 12px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-radius: 12px;
+            font-size: 0.75rem;
+        }
+    }
+}
+
+.skincare-text {
+    color: var(--text-light);
+
+    h2 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 1.125rem;
+        opacity: 0.9;
+        margin-bottom: 24px;
+    }
+
+    .benefits-list {
+        list-style: none;
+        margin-bottom: 32px;
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+
+            .material-icons {
+                color: var(--primary-color);
+                font-size: 20px;
+            }
+        }
+    }
+}
+
+/* Fashion Preview */
+.fashion-preview {
+    padding: 100px 0;
+}
+
+.fashion-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.fashion-text {
+    color: var(--text-light);
+
+    h2 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 1.125rem;
+        opacity: 0.9;
+        margin-bottom: 24px;
+    }
+}
+
+.color-palette {
+    margin-bottom: 24px;
+
+    .palette-title {
+        display: block;
+        margin-bottom: 12px;
+        font-size: 0.875rem;
+        opacity: 0.8;
+    }
+
+    .colors {
+        display: flex;
+        gap: 12px;
+    }
+
+    .color-dot {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        transition: transform 0.2s;
+
+        &:hover {
+            transform: scale(1.1);
+        }
+    }
+}
+
+.fashion-features {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+
+    .fashion-feature {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.875rem;
+
+        .material-icons {
+            font-size: 20px;
+            color: var(--primary-color);
+        }
+    }
+}
+
+.fashion-visual {
+    .fashion-showcase {
+        position: relative;
+        display: flex;
+        gap: 16px;
+
+        .outfit-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 32px 24px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+
+            .material-icons {
+                font-size: 48px;
+                color: var(--primary-color);
+            }
+
+            .label {
+                font-weight: 500;
+                color: var(--text-primary);
+            }
+
+            .price {
+                font-weight: 700;
+                color: var(--primary-color);
+            }
+        }
+
+        .try-on-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+
+            .material-icons {
+                font-size: 18px;
+            }
+        }
+    }
+}
+
+/* Products Preview */
+.products-preview {
+    padding: 100px 0;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.products-showcase {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.product-card {
+    padding: 0;
+    overflow: hidden;
+
+    .product-image {
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+
+        .material-icons {
+            font-size: 48px;
+            color: rgba(0, 0, 0, 0.1);
+        }
+    }
+
+    .product-info {
+        padding: 16px;
+
+        .product-brand {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-name {
+            display: block;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin: 4px 0 12px;
+        }
+
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            .price {
+                font-weight: 700;
+                color: var(--text-primary);
+                font-size: 1.125rem;
+            }
+
+            .availability {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                font-size: 0.75rem;
+                color: var(--text-secondary);
+
+                .material-icons {
+                    font-size: 14px;
+                    color: var(--primary-color);
+                }
+            }
+        }
+    }
+}
+
+/* Artists Booking Section */
+.artists-booking {
+    padding: 80px 0;
+    background: rgba(255, 255, 255, 0.02);
+
+    .section-title {
+        color: var(--text-light);
+    }
+
+    .section-subtitle {
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 48px;
+    }
+}
+
+.artists-showcase {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.artist-card {
+    padding: 24px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+
+    .artist-avatar {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 16px;
+        background: var(--background-gradient);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .material-icons {
+            font-size: 40px;
+            color: var(--text-light);
+        }
+    }
+
+    .artist-info {
+        h3 {
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .artist-specialty {
+            display: block;
+            color: var(--primary-color);
+            font-size: 0.875rem;
+            margin-bottom: 12px;
+        }
+
+        .artist-location {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 8px;
+
+            .material-icons {
+                font-size: 16px;
+            }
+        }
+
+        .artist-rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: var(--text-light);
+
+            .star {
+                color: #ffc107;
+            }
+        }
+    }
+
+    .btn {
+        margin-top: 16px;
+        width: 100%;
+    }
+}
+
+/* Fashion Designers Section */
+.fashion-designers {
+    padding: 80px 0;
+
+    .section-title {
+        color: var(--text-light);
+    }
+
+    .section-subtitle {
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 48px;
+    }
+}
+
+.designers-showcase {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.designer-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    padding: 0;
+
+    .designer-image {
+        height: 200px;
+        background: var(--background-gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .material-icons {
+            font-size: 64px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+    }
+
+    .designer-info {
+        padding: 20px;
+
+        h3 {
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .collection {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 8px;
+        }
+
+        .style-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+    }
+
+    .designer-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: var(--text-light);
+        font-weight: 500;
+        opacity: 0;
+        transition: var(--transition-smooth);
+    }
+
+    &:hover .designer-overlay {
+        opacity: 1;
+    }
+}
+
+/* YouCam Try It On Section */
+.try-on-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+}
+
+.try-on-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.try-on-text {
+    color: var(--text-light);
+
+    h2 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 2.5rem;
+        margin-bottom: 16px;
+
+        .material-icons {
+            color: var(--primary-color);
+        }
+    }
+
+    p {
+        font-size: 1.125rem;
+        opacity: 0.9;
+        margin-bottom: 32px;
+        line-height: 1.8;
+    }
+}
+
+.try-on-features {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+
+    .try-on-feature {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        text-align: center;
+
+        .material-icons {
+            font-size: 32px;
+            color: var(--primary-color);
+        }
+
+        span {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+    }
+}
+
+.try-on-products {
+    h3 {
+        color: var(--text-light);
+        margin-bottom: 24px;
+        text-align: center;
+    }
+}
+
+.try-on-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.try-on-item {
+    position: relative;
+    padding: 16px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+
+    &:hover,
+    &.selected {
+        border: 2px solid var(--primary-color);
+    }
+
+    .item-image {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 12px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .material-icons {
+            font-size: 28px;
+            color: var(--primary-color);
+        }
+    }
+
+    .item-info {
+        text-align: center;
+
+        .item-brand {
+            display: block;
+            color: var(--primary-color);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .item-name {
+            display: block;
+            color: var(--text-primary);
+            font-weight: 500;
+            margin: 4px 0;
+        }
+
+        .item-price {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+    }
+
+    .try-badge {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 28px;
+        height: 28px;
+        background: var(--primary-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .material-icons {
+            font-size: 16px;
+            color: white;
+        }
+    }
+}
+
+/* Join Artists Section */
+.join-artists {
+    padding: 80px 0;
+}
+
+.join-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px;
+    text-align: center;
+    background: var(--background-gradient);
+
+    .join-icon {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 24px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .material-icons {
+            font-size: 48px;
+            color: var(--text-light);
+        }
+    }
+
+    h2 {
+        color: var(--text-light);
+        font-size: 2rem;
+        margin-bottom: 16px;
+    }
+
+    p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1.125rem;
+        margin-bottom: 32px;
+        line-height: 1.8;
+    }
+}
+
+.benefits {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 32px;
+
+    .benefit {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-light);
+
+        .material-icons {
+            color: var(--primary-color);
+        }
+    }
+}
+
+/* CTA Section */
+.cta-section {
+    padding: 100px 0;
+
+    h2 {
+        font-size: 2.5rem;
+        color: var(--text-light);
+        margin-bottom: 16px;
+    }
+
+    p {
+        font-size: 1.25rem;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 32px;
+    }
+
+    .cta-buttons {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn-large {
+        padding: 18px 40px;
+        font-size: 1.125rem;
+    }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .products-showcase {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+
+    .hero .container,
+    .preview-content,
+    .skincare-content,
+    .fashion-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-buttons,
+    .hero-features {
+        justify-content: center;
+    }
+
+    .analysis-list,
+    .benefits-list {
+        display: inline-block;
+        text-align: left;
+    }
+
+    .skincare-visual {
+        order: 2;
+    }
+
+    .color-palette .colors {
+        justify-content: center;
+    }
+
+    .fashion-features {
+        justify-content: center;
+    }
+
+    .fashion-showcase {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .features-grid,
+    .products-showcase,
+    .artists-showcase,
+    .designers-showcase {
+        grid-template-columns: 1fr;
+    }
+
+    .try-on-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .try-on-features {
+        flex-wrap: wrap;
+    }
+
+    .benefits {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+
+        .btn-large {
+            width: 100%;
+            max-width: 300px;
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .section-title,
+    .preview-text h2,
+    .skincare-text h2,
+    .fashion-text h2,
+    .cta-section h2 {
+        font-size: 1.75rem;
+    }
+
+    .hero-features {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .fashion-features {
+        flex-direction: column;
+        gap: 12px;
+    }
+}

@@ -1,0 +1,443 @@
+<section class="hero">
+    <div class="container">
+        <div class="hero-content fade-in">
+            <h1 class="hero-title">
+                Discover Your
+                <span class="highlight">Perfect Beauty</span>
+            </h1>
+            <p class="hero-subtitle">
+                AI-powered face analysis to find your ideal makeup, skincare, fashion, and natural remedies.
+                Get personalized product recommendations with prices and locations near you.
+            </p>
+            <div class="hero-buttons">
+                <a routerLink="/analyze" class="btn btn-primary">
+                    <span class="material-icons">face_retouching_natural</span>
+                    Start Face Analysis
+                </a>
+                <a routerLink="/fashion" class="btn btn-secondary">
+                    <span class="material-icons">checkroom</span>
+                    Explore Fashion
+                </a>
+            </div>
+            <div class="hero-features">
+                @for (feature of heroFeatures; track feature) {
+                <div class="hero-feature">
+                    <span class="material-icons">{{ feature.icon }}</span>
+                    <span>{{ feature.text }}</span>
+                </div>
+                }
+            </div>
+        </div>
+        <div class="hero-visual fade-in">
+            <div class="face-scan-animation">
+                <div class="scan-circle"></div>
+                <div class="scan-line"></div>
+                <span class="face-icon">👩</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="container">
+        <h2 class="section-title text-center">Discover What IDazzle Offers</h2>
+        <p class="section-subtitle text-center">
+            Comprehensive beauty analysis with personalized recommendations
+        </p>
+
+        <div class="features-grid">
+            @for (feature of features; track feature.title) {
+            <div class="feature-card card fade-in" (click)="navigateTo(feature.route)">
+                <div class="feature-icon" [style.background]="feature.gradient">
+                    <span class="material-icons">{{ feature.icon }}</span>
+                </div>
+                <h3>{{ feature.title }}</h3>
+                <p>{{ feature.description }}</p>
+                <div class="feature-highlights">
+                    @for (highlight of feature.highlights; track highlight) {
+                    <span class="highlight-tag">{{ highlight }}</span>
+                    }
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="analysis-preview">
+    <div class="container">
+        <div class="preview-content">
+            <div class="preview-text fade-in">
+                <h2>Comprehensive AI Beauty Analysis</h2>
+                <p>Our advanced AI technology analyzes multiple aspects of your face to provide truly personalized
+                    recommendations:</p>
+                <ul class="analysis-list">
+                    @for (item of analysisFeatures; track item) {
+                    <li>
+                        <span class="material-icons">check_circle</span>
+                        {{ item }}
+                    </li>
+                    }
+                </ul>
+                <a routerLink="/analyze" class="btn btn-primary">Try It Now</a>
+            </div>
+            <div class="preview-visual fade-in">
+                <div class="analysis-card card">
+                    <div class="analysis-header">
+                        <span class="material-icons">analytics</span>
+                        <span>Analysis Results Sample</span>
+                    </div>
+                    <div class="analysis-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Face Shape</span>
+                            <span class="metric-value">Oval</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Skin Type</span>
+                            <span class="metric-value">Combination</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Undertone</span>
+                            <span class="metric-value badge warm">Warm</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Skin Age</span>
+                            <span class="metric-value">26 years</span>
+                        </div>
+                        <div class="metric-bar">
+                            <span class="metric-label">Beauty Score</span>
+                            <div class="bar-container">
+                                <div class="bar-fill" style="width: 88%"></div>
+                            </div>
+                            <span class="metric-percent">88%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="skincare-preview">
+    <div class="container">
+        <div class="skincare-content">
+            <div class="skincare-visual fade-in">
+                <div class="remedy-cards">
+                    <div class="remedy-card">
+                        <span class="emoji">🌿</span>
+                        <h4>Honey & Oatmeal Mask</h4>
+                        <span class="tag">Hydration</span>
+                    </div>
+                    <div class="remedy-card">
+                        <span class="emoji">🍵</span>
+                        <h4>Green Tea Toner</h4>
+                        <span class="tag">Oil Control</span>
+                    </div>
+                    <div class="remedy-card">
+                        <span class="emoji">🍋</span>
+                        <h4>Turmeric Brightening</h4>
+                        <span class="tag">Dark Spots</span>
+                    </div>
+                </div>
+            </div>
+            <div class="skincare-text fade-in">
+                <h2>Natural Remedies & Skincare Plans</h2>
+                <p>Get personalized DIY treatments using natural ingredients tailored to your specific skin concerns.
+                </p>
+                <ul class="benefits-list">
+                    <li><span class="material-icons">eco</span> Natural ingredient recipes</li>
+                    <li><span class="material-icons">savings</span> Cost-effective solutions</li>
+                    <li><span class="material-icons">schedule</span> Daily & weekly routines</li>
+                    <li><span class="material-icons">restaurant</span> Diet recommendations</li>
+                </ul>
+                <a routerLink="/skincare" class="btn btn-outline">
+                    <span class="material-icons">spa</span>
+                    Explore Skincare
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="fashion-preview">
+    <div class="container">
+        <div class="fashion-content">
+            <div class="fashion-text fade-in">
+                <h2>Virtual Fashion Try-On</h2>
+                <p>Discover colors and styles that complement your unique features. Try on fashion items virtually
+                    before you buy.</p>
+                <div class="color-palette">
+                    <span class="palette-title">Your Best Colors:</span>
+                    <div class="colors">
+                        <div class="color-dot" style="background: #E2725B" title="Terracotta"></div>
+                        <div class="color-dot" style="background: #FFD700" title="Gold"></div>
+                        <div class="color-dot" style="background: #808000" title="Olive"></div>
+                        <div class="color-dot" style="background: #FF7F50" title="Coral"></div>
+                    </div>
+                </div>
+                <div class="fashion-features">
+                    <div class="fashion-feature">
+                        <span class="material-icons">view_in_ar</span>
+                        <span>Virtual Try-On</span>
+                    </div>
+                    <div class="fashion-feature">
+                        <span class="material-icons">store</span>
+                        <span>Shop Locations</span>
+                    </div>
+                    <div class="fashion-feature">
+                        <span class="material-icons">local_offer</span>
+                        <span>Price Comparison</span>
+                    </div>
+                </div>
+                <a routerLink="/fashion" class="btn btn-primary">
+                    <span class="material-icons">checkroom</span>
+                    Explore Fashion
+                </a>
+            </div>
+            <div class="fashion-visual fade-in">
+                <div class="fashion-showcase">
+                    <div class="outfit-card">
+                        <span class="material-icons">checkroom</span>
+                        <span class="label">Warm Toned Dress</span>
+                        <span class="price">$128</span>
+                    </div>
+                    <div class="outfit-card">
+                        <span class="material-icons">watch</span>
+                        <span class="label">Gold Accessories</span>
+                        <span class="price">$95</span>
+                    </div>
+                    <div class="try-on-badge">
+                        <span class="material-icons">view_in_ar</span>
+                        Try On
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="products-preview">
+    <div class="container">
+        <h2 class="section-title text-center">Shop Recommended Products</h2>
+        <p class="section-subtitle text-center">Find where to buy with prices and locations near you</p>
+
+        <div class="products-showcase">
+            @for (product of sampleProducts; track product.name) {
+            <div class="product-card card fade-in">
+                <div class="product-image">
+                    <span class="material-icons">{{ product.icon }}</span>
+                </div>
+                <div class="product-info">
+                    <span class="product-brand">{{ product.brand }}</span>
+                    <span class="product-name">{{ product.name }}</span>
+                    <div class="product-price">
+                        <span class="price">\${{ product.price }}</span>
+                        <span class="availability">
+                            <span class="material-icons">location_on</span>
+                            {{ product.stores }} stores nearby
+                        </span>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+
+        <div class="text-center" style="margin-top: 32px;">
+            <a routerLink="/products" class="btn btn-primary">
+                <span class="material-icons">shopping_bag</span>
+                Browse All Products
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Book an Artist Section -->
+<section class="artists-booking">
+    <div class="container">
+        <h2 class="section-title text-center">Book a Makeup Artist</h2>
+        <p class="section-subtitle text-center">Find and book professional makeup artists for your special occasion</p>
+
+        <div class="artists-showcase">
+            @for (artist of featuredArtists; track artist.id) {
+            <div class="artist-card card fade-in">
+                <div class="artist-avatar">
+                    <span class="material-icons">person</span>
+                </div>
+                <div class="artist-info">
+                    <h3>{{ artist.name }}</h3>
+                    <span class="artist-specialty">{{ artist.specialty }}</span>
+                    <div class="artist-location">
+                        <span class="material-icons">location_on</span>
+                        {{ artist.location }}
+                    </div>
+                    <div class="artist-rating">
+                        <span class="material-icons star">star</span>
+                        <span>{{ artist.rating }}</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" (click)="bookArtist(artist)">
+                    <span class="material-icons">calendar_today</span>
+                    Book Now
+                </button>
+            </div>
+            }
+        </div>
+
+        <div class="text-center" style="margin-top: 32px;">
+            <a routerLink="/artists" class="btn btn-primary">
+                <span class="material-icons">search</span>
+                View All Artists
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Fashion Designers Showcase -->
+<section class="fashion-designers">
+    <div class="container">
+        <h2 class="section-title text-center">Featured Fashion Designers</h2>
+        <p class="section-subtitle text-center">Discover stunning collections from top designers</p>
+
+        <div class="designers-showcase">
+            @for (designer of featuredDesigners; track designer.id) {
+            <div class="designer-card card fade-in" (click)="viewDesigner(designer)">
+                <div class="designer-image">
+                    <span class="material-icons">checkroom</span>
+                </div>
+                <div class="designer-info">
+                    <h3>{{ designer.name }}</h3>
+                    <span class="collection">{{ designer.collection }}</span>
+                    <span class="style-badge">{{ designer.style }}</span>
+                </div>
+                <div class="designer-overlay">
+                    <span class="material-icons">visibility</span>
+                    View Collection
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Youcam Try It On Section -->
+<section class="try-on-section">
+    <div class="container">
+        <div class="try-on-content">
+            <div class="try-on-text fade-in">
+                <h2>
+                    <span class="material-icons">view_in_ar</span>
+                    YouCam Try It On
+                </h2>
+                <p>Experience our revolutionary AI-powered virtual try-on technology. See how products look on you
+                    before buying!</p>
+
+                <div class="try-on-features">
+                    <div class="try-on-feature">
+                        <span class="material-icons">face</span>
+                        <span>AI Face Scanning</span>
+                    </div>
+                    <div class="try-on-feature">
+                        <span class="material-icons">palette</span>
+                        <span>Real-time Preview</span>
+                    </div>
+                    <div class="try-on-feature">
+                        <span class="material-icons">photo_camera</span>
+                        <span>Snap & Share</span>
+                    </div>
+                </div>
+
+                <a routerLink="/analyze" class="btn btn-primary">
+                    <span class="material-icons">camera_alt</span>
+                    Start Try-On
+                </a>
+            </div>
+
+            <div class="try-on-products fade-in">
+                <h3>Try These Products</h3>
+                <div class="try-on-grid">
+                    @for (item of tryOnItems; track item.id) {
+                    <div class="try-on-item card" (click)="selectTryOnItem(item)"
+                        [class.selected]="selectedTryOnItem?.id === item.id">
+                        <div class="item-image">
+                            <span class="material-icons">
+                                @switch (item.category) {
+                                @case ('Lipstick') { palette }
+                                @case ('Eye Makeup') { visibility }
+                                @case ('Foundation') { face_retouching_natural }
+                                @case ('Blush') { favorite }
+                                @default { shopping_bag }
+                                }
+                            </span>
+                        </div>
+                        <div class="item-info">
+                            <span class="item-brand">{{ item.brand }}</span>
+                            <span class="item-name">{{ item.name }}</span>
+                            <span class="item-price">\${{ item.price }}</span>
+                        </div>
+                        <div class="try-badge">
+                            <span class="material-icons">view_in_ar</span>
+                        </div>
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Join as Artist Section -->
+<section class="join-artists">
+    <div class="container">
+        <div class="join-content card fade-in">
+            <div class="join-icon">
+                <span class="material-icons">brush</span>
+            </div>
+            <h2>Join IDazzle as a Makeup Artist</h2>
+            <p>Expand your client base and grow your business with our platform. Join hundreds of professional makeup
+                artists already on IDazzle.</p>
+
+            <div class="benefits">
+                <div class="benefit">
+                    <span class="material-icons">people</span>
+                    <span>Access to thousands of clients</span>
+                </div>
+                <div class="benefit">
+                    <span class="material-icons">calendar_month</span>
+                    <span>Easy booking management</span>
+                </div>
+                <div class="benefit">
+                    <span class="material-icons">trending_up</span>
+                    <span>Grow your business</span>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-large" (click)="applyAsArtist()">
+                <span class="material-icons">add</span>
+                Apply Now
+            </button>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container text-center">
+        <h2>Ready to Discover Your Perfect Beauty?</h2>
+        <p>Get personalized makeup, skincare, and fashion recommendations in minutes</p>
+        <div class="cta-buttons">
+            <a routerLink="/analyze" class="btn btn-primary btn-large">
+                <span class="material-icons">camera_alt</span>
+                Start Your Analysis
+            </a>
+            <a routerLink="/artists" class="btn btn-secondary btn-large">
+                <span class="material-icons">brush</span>
+                Find Makeup Artists
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Try-On Modal -->
+@if (showTryOnModal) {
+<app-try-on-modal [config]="selectedTryOnConfig" (closeModal)="closeTryOnModal()"
+    (tryOnComplete)="onTryOnComplete($event)" />
+}
